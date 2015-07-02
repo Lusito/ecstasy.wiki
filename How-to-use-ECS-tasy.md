@@ -45,7 +45,7 @@ engine.removeEntity(entity);
 Entities can be retrieved from the engine using their ID.
 
 ```cpp
-Entity entity = engine.getEntity(id);
+Entity *entity = engine.getEntity(id);
 ```
 
 ### Components
@@ -69,28 +69,28 @@ struct VelocityComponent : public Component<VelocityComponent> {
 The collection of components an entity has will determine its behaviour. Adding components to an entity is dead easy. However, mind that Entities can only hold one component instance of each class. So, if you try to add two instances of the same class, the second one will replace the old one (warning: the old instance will currently leak).
 
 ```cpp
-entity.add(new PositionComponent());
-entity.add(new VelocityComponent());
+entity->add(new PositionComponent());
+entity->add(new VelocityComponent());
 ```
 
 You can remove components from entities any time(warning: the instance will currently leak).
 
 ```cpp
-entity.remove<PositionComponent>();
-entity.removeAll();
+entity->remove<PositionComponent>();
+entity->removeAll();
 ```
 
 Retrieving components can be done as follows.
 
 ```cpp
-PositionComponent *position = entity.get<PositionComponent>();
-VelocityComponent *velocity = entity.get<VelocityComponent>();
+PositionComponent *position = entity->get<PositionComponent>();
+VelocityComponent *velocity = entity->get<VelocityComponent>();
 ```
 
 You can get them all at once by doing this (todo: rename to getAll).
 
 ```cpp
- const std::vector<ComponentBase *> &components = entity.getComponents();
+ const std::vector<ComponentBase *> &components = entity->getComponents();
 ```
 
 You can iterate over them either with a classic loop.
