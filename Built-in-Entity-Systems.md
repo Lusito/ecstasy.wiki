@@ -1,0 +1,84 @@
+ECS-tasy comes with a few Entity Systems that will spare you from typing boilerplate code.
+
+1. [IteratingSystem](#iteratingsystem) 
+2. [IntervalSystem](#intervalsystem)
+3. [IntervalIteratingSystem](#intervaliteratingsystem)
+4. [SortedIteratingSystem](#sortediteratingsystem)
+
+### IteratingSystem
+
+Most of the time, you will only need to iterate over a family of entities. In that case you can just extend the [`IteratingSystem`](#) class and override its `processEntity()` method.
+
+```cpp
+class MovementSystem : public IteratingSystem<MovementSystem> {
+public:
+	MovementSystem ()
+		:IteratingSystem(Family::all<PositionComponent, VelocityComponent>().get()) {}
+	void processEntity (Entity *entity, float deltaTime) override {
+		PositionComponent *position = entity->get<PositionComponent>();
+		VelocityComponent *velocity = entity->get<SpyComponent>();
+			
+		position->x += velocity->x * deltaTime;
+		position->y += velocity->y * deltaTime;
+	}
+};
+```
+
+### IntervalSystem
+
+Sometimes you might want to make a system not run every tick, but at constant intervals. Rather than messing about with `setProcessing()` you can extend the [`IntervalSystem`](#) class and implement its `updateInterval()` method.
+
+```cpp
+class MovementSystem : public IntervalSystem<MovementSystem> {
+public:
+	MovementSystem(float interval) : IntervalSystem(interval) {}
+	
+protected:
+	void updateInterval () override {
+		for (auto entity : *entities) {
+			PositionComponent *position = entity->get<PositionComponent>();
+			VelocityComponent *velocity = entity->get<SpyComponent>();
+				
+			position->x += velocity->x * interval;
+			position->y += velocity->y * interval;
+        }
+	}
+	
+public:
+	void addedToEngine(Engine *engine) override {
+		entities = engine->getEntitiesFor(family);
+	}
+};
+
+```
+
+### IntervalIteratingSystem
+
+It is also possible to have the best of both worlds (`IteratingSystem` and `IntervalSystem`) thanks to [`IntervalIteratingSystem`](#). In this case, you will need to implement its `processEntity(Entity)` method.
+
+### SortedIteratingSystem
+
+Whenever you need to iterate over a family of entities in a specific order, [`SortedIteratingSystem`](#) will be your friend. You simply need to specify the family a comparator and implement the `processEntity()` method.
+
+Let's say we're writing a `RenderingSystem` that processes entities with a `RenderableComponent` and a `PositionComponent`. The `z` value of the position will determine the order in which entities are processed, the system will sort them for you automatically.
+
+
+```cpp
+struct Less {
+	bool operator () (Entity *a, Entity *b) {
+		auto ac = a->get<PositionComponent>();
+		auto bc = b->get<PositionComponent>();
+		return ac->z < bc->z;
+	}
+};
+
+class RenderingSystem : public SortedIteratingSystem<RenderingSystem, Less> {
+public:
+	std::deque<std::string> expectedNames;
+	RenderingSystem() : SortedIteratingSystem(Family::all<RenderableComponent, PositionComponent>().get(), Less()) {}
+
+	void processEntity(Entity *entity, float deltaTime) override {
+		// Render the entity
+	}
+}
+```
