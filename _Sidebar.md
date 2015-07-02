@@ -1,6 +1,8 @@
 #Table of contents
 
 * **[[Home]]**
+  * [[About-Entity-Systems]]
+  * [[Differences to Ashley]]
 * **ECS-tasy manual**
   * [[Getting started with ECS-tasy]]
   * [[Framework overview]]
