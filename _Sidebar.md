@@ -3,7 +3,7 @@
 * **[[Home]]**
   * [[About-Entity-Systems]]
   * [[Differences to Ashley]]
-* **ECS-tasy manual**
+* **Manual**
   * [[Framework overview]]
   * [[Setup & Compiling]]
   * [[Creating entities]]
