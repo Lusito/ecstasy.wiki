@@ -8,4 +8,3 @@
   * [[Framework overview]]
   * [[How to use ECS-tasy]]
   * [[Built-in Entity Systems]]
-  * [[Efficient Entity Systems with pooling]]
