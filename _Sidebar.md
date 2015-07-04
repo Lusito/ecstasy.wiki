@@ -5,7 +5,7 @@
   * [[Differences to Ashley]]
 * **ECS-tasy manual**
   * [[Framework overview]]
-  * [[Adding ECS-tasy to your project]]
+  * [[Setup & Compiling]]
   * [[Creating entities]]
   * [[Using families]]
   * [[Creating gamelogic]]
