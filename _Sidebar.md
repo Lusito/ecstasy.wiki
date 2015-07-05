@@ -3,6 +3,7 @@
 * **[[Home]]**
   * [[Entity Component Systems]]
   * [[Differences to Ashley]]
+  * [[Alternatives]]
 * **Manual**
   * [[Framework overview]]
   * [[Setup & compiling]]
