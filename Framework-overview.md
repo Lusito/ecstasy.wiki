@@ -4,8 +4,7 @@ First, make sure you understand what an [[Entity Component System]] is.
 
 Here is an UML class diagram that will help you understand ECS-tasy's architecture.
 
-(Note: This is from Ashley and does not reflect the ECS-tasy API yet)
-![](http://i.imgur.com/rkUM4VD.png)
+![](https://github.com/Lusito/ECS-tasy/blob/develop/architecture.png)
 
 * **[Entity](#)**: simple containers of components.
 * **[Component](#)**: interface for your game Components to implement, they are supposed to be bags of data with no logic whatsoever.
