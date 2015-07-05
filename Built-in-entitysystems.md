@@ -3,9 +3,9 @@ ECS-tasy comes with a few Entity Systems that will spare you from typing boilerp
 1. [IteratingSystem](#iteratingsystem) 
   * Iterate over a Family of entities
 2. [IntervalSystem](#intervalsystem)
-  * Run code at a set interval
+  * Run code at a constant interval
 3. [IntervalIteratingSystem](#intervaliteratingsystem)
-  * Iterate over a Family of entities at a set interval
+  * Iterate over a Family of entities at a constant interval
 4. [SortedIteratingSystem](#sortediteratingsystem)
   * Iterate over a sorted Family of entities
 
