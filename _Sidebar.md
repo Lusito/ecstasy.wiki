@@ -1,7 +1,7 @@
 #Table of contents
 
 * **[[Home]]**
-  * [[Entity Component Systems]]
+  * [[Entity Component System]]
   * [[Differences to Ashley]]
   * [[Alternatives]]
 * **Manual**
