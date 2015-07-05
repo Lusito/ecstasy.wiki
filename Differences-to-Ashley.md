@@ -14,11 +14,5 @@ I've come across this neat article about a good C++11 signal system:
 This allows for a bit more flexible signals than the ones Ashley provides.
 I've replaced all occurences of the old `Signal` and `EventListener` with a slightly modified version of [this cleaned up version](https://github.com/amc522/Signal11) of the article.
 
-Currently the only drawbacks are:
-* If you connect to a signal within its emit phase, the new listener will be called during that emit as well. 
-* There is currently no way to set a priority for a listener
-
-I'll try to find a workaround for these issues.
-
 ## PooledEngine by default
 Since C++ does not have a garbage collector, it would make things a bit more complicated to make sure the entities and components are destroyed correctly. And since it's generally a good idea to pool entities and components, `Engine` will be a `PooledEngine` by default.
