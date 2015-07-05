@@ -88,4 +88,4 @@ You can enable/disable systems whenever you want. So, if what you need is to tem
 movementSystem->setProcessing(false);
 ``` 
 
-ECS-tasy comes with a few abstract [[Built-in Entity Systems|built-in entity systems]] that might make your life easier and avoid some boilerplate code.
+ECS-tasy comes with a few abstract [[Built-in entitysystems|built-in entitysystems]] that might make your life easier and avoid some boilerplate code.
