@@ -11,6 +11,7 @@ Here is an UML class diagram that will help you understand ECS-tasy's architectu
 * **[Family](#)**: used to represent a set of entities with a specific collection of components.
 * **[Engine](#)**: main class of the framework, manages all entities and systems.
 * **[EntitySystem](#)**: allows you to implement game logic that may operate on entities of a given family.
+* **[Signal](#)**: allows you send and connect to various signals.
 
 ### Pooling
 In games where entities are constantly created and destroyed memory (de)allocation might become a problem. Imagine a space shooter where ships are firing projectiles at very high rates and explosions come and go rather fast. There is no need to allocate new memory every time.
