@@ -1,9 +1,13 @@
 ECS-tasy comes with a few Entity Systems that will spare you from typing boilerplate code.
 
 1. [IteratingSystem](#iteratingsystem) 
+  * Iterate over a Family of entities
 2. [IntervalSystem](#intervalsystem)
+  * Run code at a set interval
 3. [IntervalIteratingSystem](#intervaliteratingsystem)
+  * Iterate over a Family of entities at a set interval
 4. [SortedIteratingSystem](#sortediteratingsystem)
+  * Iterate over a sorted Family of entities
 
 ### IteratingSystem
 
