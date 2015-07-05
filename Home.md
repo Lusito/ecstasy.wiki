@@ -1,10 +1,12 @@
+![](https://github.com/Lusito/ECS-tasy/blob/develop/ecstasy.png)
+
 ## What is ECS-tasy?
 
 A tiny entity framework written in C++. It is a port of Ashley from LibGDX.
 ECS-tasy tries to be a high-performance entity framework  without the use of black-magic
 and thus making the API easy and transparent to use.
 
-You do not know what an Entity Component System (ECS) is? Check the [[Entity Component Systems]] page first. 
+You do not know what an Entity Component System (ECS) is? Check the [[Entity Component System]] page first. 
 
 ## About this wiki
 
