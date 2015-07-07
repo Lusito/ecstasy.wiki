@@ -12,7 +12,7 @@ You do not know what an Entity Component System (ECS) is? Check the [[Entity Com
 
 Throughout this wiki, we will cover the entirety of ECS-tasy, the fundamentals of Entity Systems and how to design games following this approach.
 
-This is a manual, for a comprehensive API reference, check the [official doxygen documentation](#).
+This is a manual, for a comprehensive API reference, check the [official doxygen documentation](http://lusito.github.io/ECS-tasy/annotated.html).
 
 ## Technical considerations
 
