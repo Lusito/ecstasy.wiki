@@ -1,6 +1,6 @@
 ### Entity Systems
 
-[`EntitySystem`](#) derived classes contain the logic that process our game entities. These are the methods you can override.
+[`EntitySystem`](http://lusito.github.io/ECS-tasy/class_e_c_s_1_1_entity_system.html) derived classes contain the logic that process our game entities. These are the methods you can override.
 
 ```cpp
 /**
