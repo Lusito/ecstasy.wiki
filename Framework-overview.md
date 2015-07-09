@@ -1,6 +1,6 @@
 One of ECS-tasy's main advantages is its clean API, which makes it easy to use the right way and hard to break it. Let us take a look at how to use it, step by step. Bear in mind this is just a guide, for a complete API reference, please refer to the [doxygen documentation](http://lusito.github.io/ECS-tasy/annotated.html).
 
-First, make sure you understand what an [[Entity Component System]] is.
+First, make sure you understand what an [Entity Component System](http://www.gamedev.net/page/resources/_/technical/game-programming/understanding-component-entity-systems-r3013) is.
 
 Here is an UML class diagram that will help you understand ECS-tasy's architecture.
 
