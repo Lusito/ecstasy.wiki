@@ -1,4 +1,4 @@
-Surprisingly, there are not many ECS for C++ out there.
+Surprisingly, there are not many Entity Component Systems for C++ out there.
 
 Here are the ones I took a closer look at, which all didn't make the cut:
 * [EntityX](https://github.com/alecthomas/entityx)
