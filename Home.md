@@ -6,7 +6,7 @@ A tiny entity framework written in C++. It is a port of Ashley from LibGDX.
 ECS-tasy tries to be a high-performance entity framework  without the use of black-magic
 and thus making the API easy and transparent to use.
 
-You do not know what an Entity Component System (ECS) is? Check the [[Entity Component System]] page first. 
+You do not know what an Entity Component System (ECS) is? Read this [GameDev.net Article](http://www.gamedev.net/page/resources/_/technical/game-programming/understanding-component-entity-systems-r3013) first. 
 
 ## About this wiki
 
