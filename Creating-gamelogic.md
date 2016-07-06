@@ -36,11 +36,7 @@ class MovementSystem: public EntitySystem<MovementSystem> {
 private:
 	const std::vector<Entity *> *entities = nullptr;
 public:
-	/**
-	* @param interval time in seconds between calls to {@link IntervalSystem#updateInterval()}.
-	* @param priority
-	*/
-	explicit IntervalSystem(float interval, int priority = 0) : EntitySystem<T>(priority), interval(interval) {}
+	explicit MovementSystem(int priority = 0) : EntitySystem<T>(priority) {}
 	void update(float deltaTime) override {
     }
     
