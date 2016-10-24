@@ -1,7 +1,7 @@
 
 ### Engine
 
-The [`Engine`](http://lusito.github.io/ECS-tasy/class_e_c_s_1_1_engine.html) class is the center of the framework. Typically, you would have only one instance per application.
+The [`Engine`](http://lusito.github.io/ecstasy/class_e_c_s_1_1_engine.html) class is the center of the framework. Typically, you would have only one instance per application.
 
 ```cpp
 Engine engine;
@@ -17,7 +17,7 @@ You will learn more about the operations you can do with `Engine` throughout thi
 
 ### Entities
 
-In ECS-tasy, [entities](http://lusito.github.io/ECS-tasy/class_e_c_s_1_1_entity.html) are simple bags of components grouped under a unique identifier. All non zero entity IDs are considered valid.
+In ecstasy, [entities](http://lusito.github.io/ecstasy/class_e_c_s_1_1_entity.html) are simple bags of components grouped under a unique identifier. All non zero entity IDs are considered valid.
 Instead of instantiating entity objects manually, we have to ask our`Engine` for a new instance.
 
 ```cpp
@@ -46,7 +46,7 @@ Entity *entity = engine.getEntity(id);
 
 ### Components
 
-[Components](http://lusito.github.io/ECS-tasy/struct_e_c_s_1_1_component.html) are meant to be data bags and nothing more. All logic should be placed in entity systems. To define a new component, you only need to implement the `Component` interface.
+[Components](http://lusito.github.io/ecstasy/struct_e_c_s_1_1_component.html) are meant to be data bags and nothing more. All logic should be placed in entity systems. To define a new component, you only need to implement the `Component` interface.
 
 
 In the following example we define two components: `PositionComponent` and `VelocityComponent`.
