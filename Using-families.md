@@ -1,4 +1,4 @@
-Entities with the same set of components can be grouped in [`Family`](http://lusito.github.io/ECS-tasy/class_e_c_s_1_1_family.html) objects. You can obtain a `Family` by specifying the list of component classes the entities belonging to said family must possess. This should satisfy most of your entity classification needs.
+Entities with the same set of components can be grouped in [`Family`](http://lusito.github.io/ecstasy/class_e_c_s_1_1_family.html) objects. You can obtain a `Family` by specifying the list of component classes the entities belonging to said family must possess. This should satisfy most of your entity classification needs.
 
 ```cpp
 Family family = Family::all<PositionComponent, VelocityComponent>().get();
