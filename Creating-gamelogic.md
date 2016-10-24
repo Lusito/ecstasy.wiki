@@ -1,6 +1,6 @@
 ### Entity Systems
 
-[`EntitySystem`](http://lusito.github.io/ECS-tasy/class_e_c_s_1_1_entity_system.html) derived classes contain the logic that process our game entities. These are the methods you can override.
+[`EntitySystem`](http://lusito.github.io/ecstasy/class_e_c_s_1_1_entity_system.html) derived classes contain the logic that process our game entities. These are the methods you can override.
 
 ```cpp
 /**
@@ -84,4 +84,4 @@ You can enable/disable systems whenever you want. So, if what you need is to tem
 movementSystem->setProcessing(false);
 ``` 
 
-ECS-tasy comes with a few abstract [[built-in entitysystems|Built-in entitysystems]] that might make your life easier and avoid some boilerplate code.
+ecstasy comes with a few abstract [[built-in entitysystems|Built-in entitysystems]] that might make your life easier and avoid some boilerplate code.
