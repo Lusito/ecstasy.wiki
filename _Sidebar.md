@@ -13,4 +13,5 @@
     * [[Built-in entitysystems]]
   * [[Using signals]]
     * [[Entity signals]]
+  * [[Data-driven approach]]
   * [[Special considerations]]
