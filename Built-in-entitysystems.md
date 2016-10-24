@@ -1,4 +1,4 @@
-ECS-tasy comes with a few Entity Systems that will spare you from typing boilerplate code.
+ecstasy comes with a few Entity Systems that will spare you from typing boilerplate code.
 
 1. [IteratingSystem](#iteratingsystem) 
   * Iterate over a Family of entities
@@ -11,7 +11,7 @@ ECS-tasy comes with a few Entity Systems that will spare you from typing boilerp
 
 ### IteratingSystem
 
-Most of the time, you will only need to iterate over a family of entities. In that case you can just extend the [`IteratingSystem`](http://lusito.github.io/ECS-tasy/class_e_c_s_1_1_iterating_system.html) class and override its `processEntity()` method.
+Most of the time, you will only need to iterate over a family of entities. In that case you can just extend the [`IteratingSystem`](http://lusito.github.io/ecstasy/class_e_c_s_1_1_iterating_system.html) class and override its `processEntity()` method.
 
 ```cpp
 class MovementSystem : public IteratingSystem<MovementSystem> {
@@ -30,7 +30,7 @@ public:
 
 ### IntervalSystem
 
-Sometimes you might want to make a system not run every tick, but at constant intervals. Rather than messing about with `setProcessing()` you can extend the [`IntervalSystem`](http://lusito.github.io/ECS-tasy/class_e_c_s_1_1_interval_system.html) class and implement its `updateInterval()` method.
+Sometimes you might want to make a system not run every tick, but at constant intervals. Rather than messing about with `setProcessing()` you can extend the [`IntervalSystem`](http://lusito.github.io/ecstasy/class_e_c_s_1_1_interval_system.html) class and implement its `updateInterval()` method.
 
 ```cpp
 class MovementSystem : public IntervalSystem<MovementSystem> {
@@ -58,11 +58,11 @@ public:
 
 ### IntervalIteratingSystem
 
-It is also possible to have the best of both worlds (`IteratingSystem` and `IntervalSystem`) thanks to [`IntervalIteratingSystem`](http://lusito.github.io/ECS-tasy/class_e_c_s_1_1_interval_iterating_system.html). In this case, you will need to implement its `processEntity(Entity)` method.
+It is also possible to have the best of both worlds (`IteratingSystem` and `IntervalSystem`) thanks to [`IntervalIteratingSystem`](http://lusito.github.io/ecstasy/class_e_c_s_1_1_interval_iterating_system.html). In this case, you will need to implement its `processEntity(Entity)` method.
 
 ### SortedIteratingSystem
 
-Whenever you need to iterate over a family of entities in a specific order, [`SortedIteratingSystem`](http://lusito.github.io/ECS-tasy/class_e_c_s_1_1_sorted_iterating_system.html) will be your friend. You simply need to specify the family a comparator and implement the `processEntity()` method.
+Whenever you need to iterate over a family of entities in a specific order, [`SortedIteratingSystem`](http://lusito.github.io/ecstasy/class_e_c_s_1_1_sorted_iterating_system.html) will be your friend. You simply need to specify the family a comparator and implement the `processEntity()` method.
 
 Let's say we're writing a `RenderingSystem` that processes entities with a `RenderableComponent` and a `PositionComponent`. The `z` value of the position will determine the order in which entities are processed, the system will sort them for you automatically.
 
