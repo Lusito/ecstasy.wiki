@@ -2,8 +2,8 @@
 
 ## What is ecstasy?
 
-A tiny entity framework written in C++. It is a port of Ashley from LibGDX.
-ecstasy tries to be a high-performance entity framework  without the use of black-magic
+A tiny entity framework written in C++11. It is a port of Ashley from LibGDX.
+ecstasy is a high-performance entity framework  without the use of black-magic
 and thus making the API easy and transparent to use.
 
 You do not know what an Entity Component System (ECS) is? Read this [GameDev.net Article](http://www.gamedev.net/page/resources/_/technical/game-programming/understanding-component-entity-systems-r3013) first. 
