@@ -1,7 +1,7 @@
 ## No ComponentMappers
 ComponentMappers in Ashley where created to avoid the costly call to ComponentType.getFor(Class).
 In C++ it's possible to avoid this completely by using template functions, which do all the work during compile time.
-So not having these ComponentMappers is not slower in ECS-tasy. It's just easier to use, and could even be faster:
+So not having these ComponentMappers is not slower in ecstasy. It's just easier to use, and could even be faster:
 
 ```cpp
 entity->get<PositionComponent>();
