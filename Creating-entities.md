@@ -19,8 +19,10 @@ You will learn more about the operations you can do with `Engine` throughout thi
 In ecstasy, [entities](http://lusito.github.io/ecstasy/class_e_c_s_1_1_entity.html) are simple bags of components grouped under a unique identifier. All non zero entity IDs are considered valid.
 Instead of instantiating entity objects manually, we have to ask our `Engine` for a new instance.
 
+Note: If you want to create entities from files, have a look at the [data-driven-approach](Data-driven-approach).
+
 ```cpp
-Entity *entity = engine.createEntity();
+Entity* entity = engine.createEntity();
 uint64_t id = entity->getId();
 ```
 
