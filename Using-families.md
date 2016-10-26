@@ -22,7 +22,9 @@ Family family = Family::all<PositionComponent>()
 The `Engine` has the capability of providing the full collection of entities that match a specific family.
 
 ```cpp
-const std::vector<Entity *> *entities = engine.getEntitiesFor(family);
+const std::vector<Entity*>* entities = engine.getEntitiesFor(family);
 ```
+
+Usually you'd store the result in a systems attribute (the vector will always be up-to-date).
 
 Iterating over them works the same way as with components.
