@@ -106,7 +106,7 @@ for (std::vector<ComponentBase*>::size_type i = 0; i < components.size(); ++i) {
 Or a *for each* approach.
 
 ```cpp
-for (ComponentBase* c : components) {
+for (auto c : components) { // c is of type ComponentBase*
 	...
 }
 ```
