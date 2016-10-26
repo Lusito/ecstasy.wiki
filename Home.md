@@ -10,7 +10,7 @@ You do not know what an Entity Component System (ECS) is? Read this [GameDev.net
 
 ## About this wiki
 
-Throughout this wiki, we will cover the entirety of ecstasy, the fundamentals of Entity Systems and how to design games following this approach.
+Throughout this wiki, I will cover the entirety of ecstasy, the fundamentals of Entity Systems and how to design games following this approach.
 
 This is a manual, for a comprehensive API reference, check the [official doxygen documentation](http://lusito.github.io/ecstasy/annotated.html).
 
@@ -20,4 +20,4 @@ ecstasy uses a couple of C++11 features, which means you will need a compiler th
 
 Thanks to its [Apache 2.0](https://github.com/Lusito/ecstasy/blob/master/LICENSE) license, users have the freedom to use it, modify it and redistribute as they please. Commercial purposes are perfectly allowed.
 
-We ported all of the unit tests from Ashley and added a couple of new ones to ensure good Quality.
+I ported all of the unit tests from Ashley and added a couple of new ones to ensure good Quality.
