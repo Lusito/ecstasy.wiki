@@ -9,16 +9,15 @@ Engine engine;
 
 The constructor also has parameters to specifiy pool sizes:
 ```cpp
-Engine (int entityPoolInitialSize = 10, int entityPoolMaxSize = 100, int componentPoolInitialSize = 10, int componentPoolMaxSize = 100);
+Engine (int entityPoolInitialSize = 10, int entityPoolMaxSize = 100);
 ```
-Each component class will have a dedicated pool with the specified configuration.
 
 You will learn more about the operations you can do with `Engine` throughout this article.
 
 ### Entities
 
 In ecstasy, [entities](http://lusito.github.io/ecstasy/class_e_c_s_1_1_entity.html) are simple bags of components grouped under a unique identifier. All non zero entity IDs are considered valid.
-Instead of instantiating entity objects manually, we have to ask our`Engine` for a new instance.
+Instead of instantiating entity objects manually, we have to ask our `Engine` for a new instance.
 
 ```cpp
 Entity *entity = engine.createEntity();
@@ -55,32 +54,27 @@ In the following example we define two components: `PositionComponent` and `Velo
 struct PositionComponent : public Component<PositionComponent> {
 	float x = 0.0f;
 	float y = 0.0f;
-	void reset() override {
-		x = y = 0;
-	}
 };
 struct VelocityComponent : public Component<VelocityComponent> {
 	float x = 0.0f;
 	float y = 0.0f;
-	void reset() override {
-		x = y = 0;
-	}
 };
 ```
 
-It is important, that the template parameter is the topmost class. So if you do extend components (which you should avoid), make sure to make the base classes pass a template parameter as well.
-
-The reset method will be called when the component gets removed and added back to the pool.
+It is important, that the template parameter is the topmost class. So if you do extend components (which you should avoid), make sure to make the base classes have (and pass) a template parameter as well.
 
 The collection of components an entity has will determine its behaviour. Adding components to an entity is dead easy. However, mind that Entities can only hold one component instance of each class. So, if you try to add two instances of the same class, the second one will replace the old one.
 
+You can assign components easily using emplace:
 ```cpp
-entity->add(engine.createComponent<PositionComponent>());
-entity->add(engine.createComponent<VelocityComponent>());
+entity->emplace<PositionComponent(); // returns PositionComponent*
+entity->emplace<VelocityComponent>(); // returns VelocityComponent*
 ```
 
+Note: emplace forwards any arguments to the component constructor.
+
 You can remove components from entities any time ([this might be delayed](Special-considerations)).
-Components will automatically be returned to their pools once they are removed from their entity.
+Components will automatically be deleted once they are removed from their entity.
 
 ```cpp
 entity->remove<PositionComponent>();
@@ -90,21 +84,21 @@ entity->removeAll();
 Retrieving components can be done as follows.
 
 ```cpp
-PositionComponent *position = entity->get<PositionComponent>();
-VelocityComponent *velocity = entity->get<VelocityComponent>();
+auto position = entity->get<PositionComponent>(); // returns PositionComponent*
+auto velocity = entity->get<VelocityComponent>(); // returns VelocityComponent*
 ```
 
 You can get them all at once by doing this.
 
 ```cpp
- const std::vector<ComponentBase *> &components = entity->getAll();
+ auto &components = entity->getAll(); // returns const std::vector<ComponentBase*>&
 ```
 
 You can iterate over them either with a classic loop.
 
 ```cpp
-for (std::vector<ComponentBase *>::size_type i = 0; i < components.size(); ++i) {
-	ComponentBase *c = components.get(i);
+for (std::vector<ComponentBase*>::size_type i = 0; i < components.size(); ++i) {
+	ComponentBase* c = components.get(i);
 	...
 }
 ```
@@ -112,17 +106,17 @@ for (std::vector<ComponentBase *>::size_type i = 0; i < components.size(); ++i) 
 Or a *for each* approach.
 
 ```cpp
-for (ComponentBase *c : components) {
+for (ComponentBase* c : components) {
 	...
 }
 ```
 
 ### Cleaning up pools
 
-It is possible to remove(delete) all unused components and entities from their pools whenever you want to.
+It is possible to remove(delete) all and entities from their pools whenever you want to.
 
 ```cpp
 engine.clearPools();
 ```
 
-It might be the advisable way of doing things depending on the context. During gameplay, you might have been retrieving a lot of entities and components from the pools, which made them grow. Getting that memory back once a level has been completed would be a good idea if you need it for other purposes.
+It might be the advisable way of doing things depending on the context. During gameplay, you might have been retrieving a lot of entities from the pools, which made them grow. Getting that memory back once a level has been completed would be a good idea if you need it for other purposes.
