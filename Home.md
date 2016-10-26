@@ -1,4 +1,4 @@
-![](https://github.com/Lusito/ecstasy/blob/develop/ecstasy.png)
+![](http://lusito.github.io/ecstasy/ecstasy.png)
 
 ## What is ecstasy?
 
