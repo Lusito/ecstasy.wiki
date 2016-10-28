@@ -15,4 +15,4 @@ This allows for a bit more flexible signals than the ones Ashley provides.
 I've replaced all occurences of the old `Signal` and `EventListener` with a slightly modified version of [this cleaned up version](https://github.com/amc522/Signal11) of the article.
 
 ## Pooling
-Since C++ does not have a garbage collector, it would make things a bit more complicated to make sure the entities and components are destroyed correctly. In ecstasy, Entities are pooled by default, while components are created using new/delete. In the long run, I'd like to replace it with placement new.
+C++ does not have garbage collector, but memory allocation is still costly. Instead of using pools like Ashley, ecstasy allocates memory in blocks using a custom MemoryManager. You can supply your own if you feel the built-in is not good enough.
