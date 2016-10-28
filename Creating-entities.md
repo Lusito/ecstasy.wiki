@@ -7,9 +7,9 @@ The [`Engine`](http://lusito.github.io/ecstasy/class_e_c_s_1_1_engine.html) clas
 Engine engine;
 ```
 
-The constructor also has parameters to specifiy pool sizes:
+There is also a constructor which supports a custom memory manager:
 ```cpp
-Engine (int entityPoolInitialSize = 10, int entityPoolMaxSize = 100);
+Engine (std::shared_ptr<MemoryManager> memoryManager);
 ```
 
 You will learn more about the operations you can do with `Engine` throughout this article.
@@ -33,7 +33,7 @@ engine.addEntity(entity);
 ```
 
 Removing entities from the engine is rather simple.
-Calling `engine.removeEntity()` puts the entity back into the pool ([possibly delayed](Special-considerations)). After returning an entity to the pool, its id will be set to `0`. Valid entities will always have a non zero id.
+Calling `engine.removeEntity()` or  `entity->destroy()` frees the entity ([possibly delayed](Special-considerations)).
 
 ```cpp
 engine.removeEntity(entity);
@@ -113,12 +113,12 @@ for (auto c : components) { // c is of type ComponentBase*
 }
 ```
 
-### Cleaning up pools
+### Reducing memory footprint
 
-It is possible to remove(delete) all and entities from their pools whenever you want to.
+After you've done a lot of allocations and deallocations with the engine, there might be some unused memory cached. If you want to reduce this, you can do so:.
 
 ```cpp
-engine.clearPools();
+engine.reduceMemory();
 ```
 
-It might be the advisable way of doing things depending on the context. During gameplay, you might have been retrieving a lot of entities from the pools, which made them grow. Getting that memory back once a level has been completed would be a good idea if you need it for other purposes.
+It might be the advisable way of doing things depending on the context. During gameplay, you might have been retrieving a lot of entities, which created memory blocks no longer in use. Getting that memory back once a level has been completed would be a good idea if you need it for other purposes.
