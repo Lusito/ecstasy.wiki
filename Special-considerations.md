@@ -24,3 +24,14 @@ engine.reduceMemory();
 ```
 
 It might be the advisable way of doing things depending on the context. During gameplay, you might have been retrieving a lot of entities, which created memory blocks no longer in use. Getting that memory back once a level has been completed would be a good idea if you need it for other purposes.
+
+### Custom MemoryManager
+
+**Note:** This is only for the advanced users who are not satisfied with the built-in memory manager.
+
+`Engine` also has a constructor which supports a custom memory manager:
+```cpp
+Engine (std::shared_ptr<MemoryManager> memoryManager);
+```
+
+All you need to do is implement the methods in MemoryManager and pass a shared_ptr to the constructor.
