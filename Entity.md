@@ -1,8 +1,6 @@
-### Entities
-
 In ecstasy, [entities](http://lusito.github.io/ecstasy/class_e_c_s_1_1_entity.html) are simple bags of components grouped under a unique ID. All non zero entity IDs are considered valid.
 
-#Creating and adding an entity
+###Creating and adding an entity
 If you want to create an Entity, you need to ask your `Engine` for a new instance.
 
 ```cpp
