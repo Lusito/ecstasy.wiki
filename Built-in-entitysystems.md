@@ -34,23 +34,22 @@ Sometimes you might want to make a system not run every tick, but at constant in
 
 ```cpp
 class MovementSystem : public IntervalSystem<MovementSystem> {
+private:
+	const std::vector<Entity*>* entities;
+
 public:
 	MovementSystem(float interval) : IntervalSystem(interval) {}
 	
 protected:
 	void updateInterval () override {
 		for (auto entity : *entities) {
-			PositionComponent *position = entity->get<PositionComponent>();
-			VelocityComponent *velocity = entity->get<SpyComponent>();
-				
-			position->x += velocity->x * interval;
-			position->y += velocity->y * interval;
-        }
+			//...
+		}
 	}
 	
 public:
 	void addedToEngine(Engine *engine) override {
-		entities = engine->getEntitiesFor(family);
+		entities = engine->getEntities();
 	}
 };
 
@@ -58,7 +57,7 @@ public:
 
 ### IntervalIteratingSystem
 
-It is also possible to have the best of both worlds (`IteratingSystem` and `IntervalSystem`) thanks to [`IntervalIteratingSystem`](http://lusito.github.io/ecstasy/class_e_c_s_1_1_interval_iterating_system.html). In this case, you will need to implement its `processEntity(Entity)` method.
+It is also possible to have the best of both worlds (`IteratingSystem` and `IntervalSystem`) thanks to [`IntervalIteratingSystem`](http://lusito.github.io/ecstasy/class_e_c_s_1_1_interval_iterating_system.html). In this case, you will need to implement its `processEntity()` method.
 
 ### SortedIteratingSystem
 
@@ -84,5 +83,5 @@ public:
 	void processEntity(Entity *entity, float deltaTime) override {
 		// Render the entity
 	}
-}
+};
 ```
