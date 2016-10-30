@@ -10,7 +10,7 @@ Check out [this demo](https://github.com/Lusito/cppdemo/tree/develop) to see how
 First of all, I recommend taking a closer look at how CMake works.
 In short: CMake creates Makefiles, Visual Studio project files, etc. for you so you can easily build the project with the tools you are familiar with.
 
-The default is to build a Debug build, but you can change that with the CMake parameter -DCMAKE_BUILD_TYPE=Release
+The default is to build a Debug build, but you can change that with the CMake parameter `-DCMAKE_BUILD_TYPE=Release`
 
 ### Linux
 Linux usually comes with cmake installed. If not, you'll know how to install it.
