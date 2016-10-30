@@ -23,7 +23,7 @@ After you've done a lot of allocations and deallocations with the engine, there 
 engine.reduceMemory();
 ```
 
-It might be the advisable way of doing things depending on the context. During gameplay, you might have been retrieving a lot of entities, which created memory blocks no longer in use. Getting that memory back once a level has been completed would be a good idea if you need it for other purposes.
+It might advisable to do this, depending on the context: During gameplay, you might have been retrieving a lot of entities, which created memory blocks no longer in use. Getting that memory back once a level has been completed would be a good idea if you need it for other purposes.
 
 ### Custom MemoryManager
 
