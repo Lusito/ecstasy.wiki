@@ -16,13 +16,6 @@
     * [[Built-in EntitySystems]]
   * [[Signal]]
     * [[Built-in Signals]]
-* **Old tutorial**
-  * [[Creating entities]]
-  * [[Using families]]
-  * [[Creating gamelogic]]
-    * [[Built-in entitysystems]]
-  * [[Using signals]]
-    * [[Entity signals]]
 * **More**
   * [[Data-driven approach]]
   * [[Special considerations]]
