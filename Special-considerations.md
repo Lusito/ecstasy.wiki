@@ -1,5 +1,7 @@
 Here are a couple of details on how ecstasy deals with special situations you might want to know about.
 
+### Delayed removal of entities and components
+
 * Entity addition and removal requests will be delayed if issued while an entity system is being updated. This is because removing it immediately would affect family iteration. Outstanding removal operations will be carried out as soon as the current entity system finishes updating.
 * Component additions and removals will also be delayed when in the middle of an entity system update call. This is for the same reasons as entity removals.
 
@@ -12,3 +14,13 @@ if (entity->isValid()) {
 ```
 
 But: As stated above, entities might not be removed instantly, so isValid() might still return true after calling `engine.removeEntity(entity);`. You can check if an entity is scheduled for removal with `entity->isScheduledForRemoval()`.
+
+### Reducing memory footprint
+
+After you've done a lot of allocations and deallocations with the engine, there might be some unused memory cached. If you want to reduce this, you can do so:.
+
+```cpp
+engine.reduceMemory();
+```
+
+It might be the advisable way of doing things depending on the context. During gameplay, you might have been retrieving a lot of entities, which created memory blocks no longer in use. Getting that memory back once a level has been completed would be a good idea if you need it for other purposes.
