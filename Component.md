@@ -1,7 +1,6 @@
-### Components
-
 [Components](http://lusito.github.io/ecstasy/struct_e_c_s_1_1_component.html) are meant to be data bags and nothing more. All logic should be placed in ([EntitySystems](EntitySystem)). So it is recommended to declare components like plain c-structs. Adding getters and setters is acceptable though.
 
+### Creating component classes
 To define a new component, you only need to extend the `Component` class.
 
 In the following example we define two components: `PositionComponent` and `VelocityComponent`.
