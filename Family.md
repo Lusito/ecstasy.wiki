@@ -15,7 +15,7 @@ auto& family = Family::all<PositionComponent, VelocityComponent>().get(); // ret
 Imagine we want to group all entities that should be rendered. It certainly must have a position and either a texture or a particle system. Additionally, we need to make sure it is not invisible. These constraints can easily be represented the following way.
 
 ```cpp
-Family family = Family::all<PositionComponent>()
+auto& family = Family::all<PositionComponent>()
 					  .one<TextureComponent, ParticleComponent>()
 					  .exclude<InvisibleComponent>()
 					  .get();
