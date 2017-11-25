@@ -1,4 +1,4 @@
-#Table of contents
+# Table of contents
 
 * **[[Home]]**
   * [Entity Component System](http://www.gamedev.net/page/resources/_/technical/game-programming/understanding-component-entity-systems-r3013)
@@ -6,7 +6,7 @@
   * [[Alternatives]]
 * **Getting started**
   * [[Framework overview]]
-  * [[Setup & compiling]]
+  * [[Setup, Compiling]]
 * **Tutorial**
   * [[Engine]]
   * [[Entity]]
