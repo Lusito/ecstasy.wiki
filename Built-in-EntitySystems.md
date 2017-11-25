@@ -1,12 +1,12 @@
 ecstasy comes with a few Entity Systems that will spare you from typing boilerplate code.
 
-1. [IteratingSystem](#iteratingsystem) 
+- [IteratingSystem](#iteratingsystem) 
   * Iterate over a Family of entities
-2. [IntervalSystem](#intervalsystem)
+- [IntervalSystem](#intervalsystem)
   * Run code at a constant interval
-3. [IntervalIteratingSystem](#intervaliteratingsystem)
+- [IntervalIteratingSystem](#intervaliteratingsystem)
   * Iterate over a Family of entities at a constant interval
-4. [SortedIteratingSystem](#sortediteratingsystem)
+- [SortedIteratingSystem](#sortediteratingsystem)
   * Iterate over a sorted Family of entities
 
 ### IteratingSystem
