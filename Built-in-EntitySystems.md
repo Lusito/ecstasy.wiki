@@ -77,7 +77,6 @@ struct Less {
 
 class RenderingSystem : public SortedIteratingSystem<RenderingSystem, Less> {
 public:
-	std::deque<std::string> expectedNames;
 	RenderingSystem() : SortedIteratingSystem(Family::all<RenderableComponent, PositionComponent>().get(), Less()) {}
 
 	void processEntity(Entity *entity, float deltaTime) override {
